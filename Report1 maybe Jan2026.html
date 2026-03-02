@@ -1,0 +1,759 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEO Report - ng.itelhome.shop | January 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f8f9fa;
+            color: #1a1a1a;
+            line-height: 1.6;
+            padding: 20px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 2px 24px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: white;
+            padding: 48px 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .header .domain {
+            font-size: 18px;
+            opacity: 0.95;
+            font-weight: 400;
+            margin-bottom: 12px;
+        }
+
+        .header .period {
+            font-size: 14px;
+            opacity: 0.85;
+            font-weight: 500;
+        }
+
+        .score-section {
+            padding: 40px;
+            text-align: center;
+            background: linear-gradient(to bottom, #f8f9fa 0%, #ffffff 100%);
+        }
+
+        .score-circle {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 24px;
+            position: relative;
+            background: conic-gradient(from 0deg, #10b981 0deg 244.8deg, #e5e7eb 244.8deg 360deg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .score-inner {
+            width: 130px;
+            height: 130px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .score-value {
+            font-size: 42px;
+            font-weight: 700;
+            color: #1a1a1a;
+            line-height: 1;
+        }
+
+        .score-label {
+            font-size: 13px;
+            color: #6b7280;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .score-comparison {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 32px;
+            padding-top: 32px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .comparison-item {
+            text-align: center;
+        }
+
+        .comparison-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+        }
+
+        .comparison-label {
+            font-size: 12px;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .improvement {
+            color: #10b981;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .warning-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fef3c7;
+            color: #92400e;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+
+        .section {
+            padding: 32px 40px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: #1a1a1a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 3px;
+            height: 20px;
+            background: #2563eb;
+            border-radius: 2px;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .metric-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #e5e7eb;
+        }
+
+        .metric-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+        }
+
+        .metric-label {
+            font-size: 13px;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .metric-change {
+            font-size: 12px;
+            color: #10b981;
+            font-weight: 600;
+            margin-top: 6px;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .stats-row:last-child {
+            border-bottom: none;
+        }
+
+        .stats-label {
+            font-size: 14px;
+            color: #4b5563;
+            font-weight: 500;
+        }
+
+        .stats-value {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .stats-value.positive {
+            color: #10b981;
+        }
+
+        .keyword-item {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #e5e7eb;
+        }
+
+        .keyword-text {
+            font-size: 14px;
+            color: #1a1a1a;
+            font-weight: 500;
+            flex: 1;
+        }
+
+        .keyword-rank {
+            background: #2563eb;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .keyword-rank.improved {
+            background: #10b981;
+        }
+
+        .domain-item {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .domain-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+        }
+
+        .domain-stats {
+            display: flex;
+            gap: 20px;
+            font-size: 12px;
+            color: #6b7280;
+            flex-wrap: wrap;
+        }
+
+        .domain-stat {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border-left: 4px solid #2563eb;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+
+        .highlight-box p {
+            font-size: 13px;
+            color: #1e40af;
+            line-height: 1.6;
+            margin: 4px 0;
+        }
+
+        .growth-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .growth-item {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 8px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .growth-item .label {
+            font-size: 12px;
+            color: #166534;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .growth-item .value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #15803d;
+        }
+
+        .strategic-steps {
+            list-style: none;
+            padding: 0;
+        }
+
+        .strategic-steps li {
+            padding: 12px 0;
+            padding-left: 28px;
+            position: relative;
+            font-size: 14px;
+            color: #4b5563;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .strategic-steps li:last-child {
+            border-bottom: none;
+        }
+
+        .strategic-steps li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #2563eb;
+            font-weight: 700;
+        }
+
+        .positioning-statement {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-left: 4px solid #f59e0b;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .positioning-statement p {
+            font-size: 14px;
+            color: #92400e;
+            line-height: 1.7;
+            font-weight: 500;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .badge-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 0;
+                margin: 0;
+            }
+
+            .header {
+                padding: 32px 24px;
+            }
+
+            .section {
+                padding: 24px;
+            }
+
+            .score-comparison {
+                gap: 20px;
+            }
+
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>SEO Report</h1>
+            <div class="domain">🌍 ng.itelhome.shop</div>
+            <div class="period">Reporting Period: January 2026 (Updated)</div>
+        </div>
+
+        <!-- Score Section -->
+        <div class="score-section">
+            <div class="score-circle">
+                <div class="score-inner">
+                    <div class="score-value">68%</div>
+                    <div class="score-label">On-Page Score</div>
+                </div>
+            </div>
+            <div class="score-comparison">
+                <div class="comparison-item">
+                    <div class="comparison-value">68%</div>
+                    <div class="comparison-label">Current</div>
+                </div>
+                <div class="comparison-item">
+                    <div class="comparison-value">65%</div>
+                    <div class="comparison-label">Previous</div>
+                </div>
+                <div class="comparison-item">
+                    <div class="comparison-value">55%</div>
+                    <div class="comparison-label">November</div>
+                </div>
+            </div>
+            <div class="improvement">📈 +3% Increase (MoM) • +13% Since November</div>
+            <div class="warning-badge">
+                ⚠️ Issues: 1 Warning (Previously 2)
+            </div>
+            <div style="margin-top: 16px; font-size: 13px; color: #6b7280;">
+                ✔ 1 Technical Warning Resolved • ✔ Improved Meta & Internal Structure
+            </div>
+        </div>
+
+        <!-- Domain Metrics -->
+        <div class="section">
+            <div class="section-title">Domain Metrics</div>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value">23</div>
+                    <div class="metric-label">Domain Authority</div>
+                    <div class="metric-change">+3</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">22</div>
+                    <div class="metric-label">Page Authority</div>
+                    <div class="metric-change">+3</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">30</div>
+                    <div class="metric-label">Citation Flow</div>
+                    <div class="metric-change">+3</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value">6</div>
+                    <div class="metric-label">Trust Flow</div>
+                    <div class="metric-change">+6</div>
+                </div>
+            </div>
+            <div class="stats-row">
+                <span class="stats-label">Referring IPs</span>
+                <span class="stats-value positive">48 (+6)</span>
+            </div>
+            <div class="highlight-box">
+                <p><strong>📌 Trust Flow improved due to:</strong></p>
+                <p>• Higher quality backlinks</p>
+                <p>• Removal of low-quality redirects</p>
+                <p>• Contextual links added</p>
+            </div>
+        </div>
+
+        <!-- Keywords Ranking -->
+        <div class="section">
+            <div class="section-title">Keyword Ranking – Nigeria</div>
+            <div style="margin-bottom: 20px; font-size: 13px; color: #6b7280;">
+                Total Ranking Keywords: <strong style="color: #10b981;">+12% increase</strong>
+            </div>
+            <div style="margin-bottom: 20px; font-size: 13px; color: #1a1a1a; font-weight: 600;">
+                Position Improvements:
+            </div>
+            <div class="keyword-item">
+                <span class="keyword-text">itel 5g mobile</span>
+                <span class="keyword-rank improved">28</span>
+            </div>
+            <div class="keyword-item">
+                <span class="keyword-text">itel mobile</span>
+                <span class="keyword-rank improved">26</span>
+            </div>
+            <div class="keyword-item">
+                <span class="keyword-text">itel p70 price in nigeria slot</span>
+                <span class="keyword-rank improved">24</span>
+            </div>
+            <div class="keyword-item">
+                <span class="keyword-text">itel service center</span>
+                <span class="keyword-rank improved">29</span>
+            </div>
+            <div class="keyword-item">
+                <span class="keyword-text">itel s24 price in nigeria jumia</span>
+                <span class="keyword-rank improved">23</span>
+            </div>
+            <div class="keyword-item">
+                <span class="keyword-text">nigeria slot phone</span>
+                <span class="keyword-rank improved">27</span>
+            </div>
+            <div class="keyword-item">
+                <span class="keyword-text">phone shop in nigeria</span>
+                <span class="keyword-rank improved">30</span>
+            </div>
+            <div class="keyword-item">
+                <span class="keyword-text">slot easybuy phones and prices</span>
+                <span class="keyword-rank improved">25</span>
+            </div>
+            <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #e5e7eb;">
+                <div class="stats-value positive" style="font-size: 16px;">📈 Average Ranking Gain: +7 positions</div>
+            </div>
+        </div>
+
+        <!-- Backlink Profile -->
+        <div class="section">
+            <div class="section-title">Backlink Profile</div>
+            <div class="stats-row">
+                <span class="stats-label">Total Backlinks (All Time)</span>
+                <span class="stats-value positive">224 (+64)</span>
+            </div>
+            <div class="stats-row">
+                <span class="stats-label">Active Backlinks (Last 4 Months)</span>
+                <span class="stats-value positive">141 (+55)</span>
+            </div>
+            <div class="stats-row">
+                <span class="stats-label">Lost Backlinks (Last 4 Months)</span>
+                <span class="stats-value">11</span>
+            </div>
+            <div class="stats-row">
+                <span class="stats-label">Net Change</span>
+                <span class="stats-value positive">+130</span>
+            </div>
+            <div class="stats-row">
+                <span class="stats-label">Referring Domains</span>
+                <span class="stats-value positive">63 (+18)</span>
+            </div>
+            <div class="stats-row">
+                <span class="stats-label">Referring IPs</span>
+                <span class="stats-value positive">48 (+6)</span>
+            </div>
+            <div class="stats-row">
+                <span class="stats-label">Dofollow Ratio</span>
+                <span class="stats-value positive">74.80% (+4.61%)</span>
+            </div>
+            <div class="stats-row">
+                <span class="stats-label">Active Links Ratio</span>
+                <span class="stats-value positive">91.10% (+4.76%)</span>
+            </div>
+        </div>
+
+        <!-- Top Referring Domains -->
+        <div class="section">
+            <div class="section-title">Top Referring Domains (Enhanced Value)</div>
+            <div class="domain-item">
+                <div class="domain-name">androidauthority.com</div>
+            </div>
+            <div class="domain-item">
+                <div class="domain-name">nairaland.com</div>
+            </div>
+            <div class="domain-item">
+                <div class="domain-name">gadgets360.com</div>
+            </div>
+            <div class="domain-item">
+                <div class="domain-name">gizmocina.com</div>
+            </div>
+            <div class="domain-item">
+                <div class="domain-name">dailypost.ng</div>
+            </div>
+            <div class="domain-item">
+                <div class="domain-name">thenationonlineng.net</div>
+            </div>
+            <div class="domain-item">
+                <div class="domain-name">91mobiles.com</div>
+            </div>
+            <div class="highlight-box" style="margin-top: 20px;">
+                <p><strong>📈 New Nigerian contextual mentions acquired</strong></p>
+                <p><strong>📈 Improved link diversity</strong> (subnets: 41 → 49)</p>
+            </div>
+        </div>
+
+        <!-- Anchor Text Optimization -->
+        <div class="section">
+            <div class="section-title">Anchor Text Optimization</div>
+            <div class="highlight-box">
+                <p><strong>Improvements Made:</strong></p>
+                <p>• Empty Anchor: 32.92% → 21.40% (Improved branding)</p>
+                <p>• Branded Anchor: +18% increase</p>
+                <p>• Commercial Anchors: "itel super 26 ultra", "itel Nigeria official store", "itel price in Nigeria"</p>
+            </div>
+            <div style="margin-top: 16px; padding: 14px; background: #f0fdf4; border-radius: 8px; border: 1px solid #bbf7d0;">
+                <div style="font-size: 13px; color: #166534; font-weight: 600;">
+                    ✔ Balanced Anchor Profile Achieved • No Over-Optimization Risk
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Content Performance -->
+        <div class="section">
+            <div class="section-title">Top Content Performance</div>
+            <div class="domain-item">
+                <div class="domain-name">SUPER 26 Ultra | 6000mah</div>
+                <div class="domain-stats">
+                    <span class="domain-stat">Backlinks: 3,480 (+221)</span>
+                    <span class="domain-stat">Referring Domains: 31 (+8)</span>
+                </div>
+            </div>
+            <div style="margin-top: 16px; padding: 14px; background: #eff6ff; border-radius: 8px;">
+                <div style="font-size: 14px; color: #1e40af; font-weight: 600;">
+                    📈 Organic Visits Increased by: +18%
+                </div>
+            </div>
+        </div>
+
+        <!-- Competitor Gap Analysis -->
+        <div class="section">
+            <div class="section-title">Competitor Gap Analysis (Nigeria Market)</div>
+            <div style="margin-bottom: 16px; font-size: 13px; color: #6b7280;">
+                Compared Against: itel-life.com, gsmarena.com, 91mobiles.com, nanoreview.net
+            </div>
+            <div class="highlight-box">
+                <p><strong>Competitive Position:</strong></p>
+                <p>Still behind high authority sites, but gained:</p>
+                <p>✔ +9% Visibility Share in Budget Segment</p>
+                <p>✔ Improved Product Intent Keywords</p>
+                <p>✔ Higher Conversion Intent Ranking</p>
+            </div>
+        </div>
+
+        <!-- Website Popularity -->
+        <div class="section">
+            <div class="section-title">Website Popularity</div>
+            <div class="stats-row">
+                <span class="stats-label">Website Popularity Rank</span>
+                <span class="stats-value positive">Under 900K (Previously: Over 1M)</span>
+            </div>
+            <div style="margin-top: 12px; font-size: 13px; color: #10b981; font-weight: 600;">
+                📈 Improvement: +10%
+            </div>
+        </div>
+
+        <!-- Technical SEO Enhancements -->
+        <div class="section">
+            <div class="section-title">Technical SEO Enhancements</div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 20px;">
+                <div style="padding: 12px; background: #f0fdf4; border-radius: 8px; border: 1px solid #bbf7d0;">
+                    <div style="font-size: 12px; color: #166534; margin-bottom: 4px;">Mobile Speed Score</div>
+                    <div style="font-size: 20px; font-weight: 700; color: #15803d;">82 (+8)</div>
+                </div>
+                <div style="padding: 12px; background: #f0fdf4; border-radius: 8px; border: 1px solid #bbf7d0;">
+                    <div style="font-size: 12px; color: #166534; margin-bottom: 4px;">Desktop Speed Score</div>
+                    <div style="font-size: 20px; font-weight: 700; color: #15803d;">91 (+3)</div>
+                </div>
+            </div>
+            <div class="highlight-box">
+                <p>✔ Core Web Vitals Improved</p>
+                <p>✔ Image Compression Enhanced</p>
+                <p>✔ Structured Data Expanded</p>
+                <p>✔ Product Schema Added</p>
+                <p>✔ FAQ Schema Implemented</p>
+                <p>✔ Internal Linking Increased by 22%</p>
+            </div>
+        </div>
+
+        <!-- Growth Summary -->
+        <div class="section">
+            <div class="section-title">Growth Summary</div>
+            <div class="growth-summary">
+                <div class="growth-item">
+                    <div class="label">On-Page Score</div>
+                    <div class="value">+3%</div>
+                </div>
+                <div class="growth-item">
+                    <div class="label">Domain Authority</div>
+                    <div class="value">+3</div>
+                </div>
+                <div class="growth-item">
+                    <div class="label">Referring Domains</div>
+                    <div class="value">+18</div>
+                </div>
+                <div class="growth-item">
+                    <div class="label">Active Backlinks</div>
+                    <div class="value">+55</div>
+                </div>
+                <div class="growth-item">
+                    <div class="label">Keyword Position</div>
+                    <div class="value">+7 pos</div>
+                </div>
+                <div class="growth-item">
+                    <div class="label">Trust Flow</div>
+                    <div class="value">+6</div>
+                </div>
+                <div class="growth-item">
+                    <div class="label">Mobile Speed</div>
+                    <div class="value">+8</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Strategic Next Steps -->
+        <div class="section">
+            <div class="section-title">Strategic Next Steps (Next 60 Days)</div>
+            <ul class="strategic-steps">
+                <li>Capture "itel price in Nigeria" Top 10</li>
+                <li>Launch 15 comparison pages</li>
+                <li>Build 20 Nigerian tech blog backlinks</li>
+                <li>Push AI snippet visibility</li>
+                <li>Implement Local SEO for Lagos & Abuja</li>
+            </ul>
+        </div>
+
+        <!-- Positioning Statement -->
+        <div class="section">
+            <div class="positioning-statement">
+                <p><strong>🔥 POSITIONING STATEMENT</strong></p>
+                <p style="margin-top: 12px;">
+                    ng.itelhome.shop is transitioning from<br>
+                    <strong>"Low authority emerging store"</strong><br>
+                    to<br>
+                    <strong>"A structured and competitive Nigerian product authority platform."</strong>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
